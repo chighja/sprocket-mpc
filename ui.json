@@ -362,9 +362,9 @@
     }
   ],
   "style": {
-    "background": "ff15110d",
-    "accent": "ffee7020",
-    "text": "ffffcc00",
-    "muted": "ffd8c9a8"
+    "background": "fffcf4d9",
+    "accent": "fffb141b",
+    "text": "ff3a1e14",
+    "muted": "ff8a5e48"
   }
 }

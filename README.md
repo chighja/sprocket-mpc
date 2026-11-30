@@ -66,6 +66,10 @@ Glide is a 0-10 knob (4 is about 0.2 s); no preset goes above 4. All mono patche
 - **Bass** (48-59, 12): Classic Bass, Fat Bass, Funky Bass, Sub Bass, Pluck Bass, Octave Bass, Dub Bass, Square Bass, Reso Bass, Fuzz Bass, Slap Bass, Squelch Bass
 - **Motion** (60-71, 12): Kick Drum, Tom, Snare, Hi-Hat, Laser Zap, Wind, Wobble Bass, Siren, S&H Arp, Filter Sweep, Noise Sweep, Rise FX
 
+## 1.5.0 - new front panel
+
+Redesigned screens: cream arcade look with colour-tab sections, chunky knobs and arcade push-buttons. Same sound and parameters as the previous version.
+
 ## Install
 Copy `BIG1990 - VST - Sprocket` into `VST2 Plugins` on a USB drive/SD card; on the MPC enable
 Preferences > Enhancements (Beta) > Enable Enhancements + External Plugin Support. Instrument only (not for MPC Sample).
