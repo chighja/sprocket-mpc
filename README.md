@@ -8,21 +8,9 @@ A three-oscillator, ladder-filter synth for Akai MPC standalone (MPC OS 3.10.1+)
 ## Screens (approximate previews)
 These are mock-ups rendered from the real skin graphics with sample values; the plugin runs on the MPC touchscreen (1280x628).
 
-**DELAY**
-
-![Sprocket DELAY](docs/previews/sprocket-delay.jpg)
-
-**EQ**
-
-![Sprocket EQ](docs/previews/sprocket-eq.jpg)
-
 **FILTER**
 
 ![Sprocket FILTER](docs/previews/sprocket-filter.jpg)
-
-**MOD FX**
-
-![Sprocket MOD FX](docs/previews/sprocket-mod-fx.jpg)
 
 **OSC**
 
@@ -34,23 +22,15 @@ These are mock-ups rendered from the real skin graphics with sample values; the 
 
 
 ## Sound path
-osc1 + osc2 + osc3 + noise -> mixer (Drive overloads it) -> 4-pole ladder low-pass (Cutoff, Emphasis,
+osc1 + osc2 + osc3 + noise (white or pink) -> 12 Hz high-pass -> mixer (Drive overloads it) -> 4-pole ladder low-pass (Cutoff, Emphasis,
 Contour envelope, Key Track, LFO, mod wheel) -> amp ADSR x velocity -> Volume -> soft clip.
 
 ## Pages
 | Page | Controls |
 |---|---|
 | OSC | Per oscillator: Range (32'-2'), Wave (Tri, Saw, Square, Wide, Narrow), Tune (+-700 ct), Level. Then Noise, Drive, Velocity, Volume |
-| FILTER | Cutoff, Emphasis, Contour (+-100%), Key Track; filter ADSR; amp ADSR |
+| FILTER | Cutoff, Emphasis, Contour (+-100%), Key Track; filter ADSR; amp ADSR; Vel>Filter, Noise Color (White / Pink) |
 | PLAY | Mode (Mono/Poly), Glide, Legato, Mono Prio (Last/Low/High), Bend Range, Wheel>Pitch, Wheel>Filter, LFO Shape/Rate, LFO>Pitch, LFO>Filter |
-| EQ | EQ On; Low / Mid / High frequency and gain (+-15 dB), Mid Q, Output (+-20 dB) |
-| MOD FX | Chorus On, Speed, Depth, Spread, Intensity, Mix; Phaser On, Rate, Depth, Center, Feedback, Stages (2-12), Mix |
-| DELAY | Delay On, Time (1 ms-2 s), Sync + Division (tempo sync), Ratio, HPF, Width, Feedback, Damp, Reso, Reso Freq, Mix |
-
-## Effects
-Master effects, in order: EQ -> Phaser -> Chorus -> Delay. They start Off, and each preset stores its own effect settings
-(a Program Change / CC 3 switches the effects along with the synth sound). Delay Ratio shortens the left (negative)
-or right (positive) delay time; Width 100% is full ping-pong; Damp, HPF and Reso shape the feedback path.
 
 ## Mono vs Poly
 Mode = Mono: one voice with Glide, Legato (no envelope retrigger while keys overlap) and Last / Low / High note priority.
@@ -66,6 +46,14 @@ Glide is a 0-10 knob (4 is about 0.2 s); no preset goes above 4. All mono patche
 - **Bass** (48-59, 12): Classic Bass, Fat Bass, Funky Bass, Sub Bass, Pluck Bass, Octave Bass, Dub Bass, Square Bass, Reso Bass, Fuzz Bass, Slap Bass, Squelch Bass
 - **Motion** (60-71, 12): Kick Drum, Tom, Snare, Hi-Hat, Laser Zap, Wind, Wobble Bass, Siren, S&H Arp, Filter Sweep, Noise Sweep, Rise FX
 
+## 2.0.0 - engine update, effects removed
+
+- Effects (EQ, Phaser, Chorus, Delay) removed; they will return as a separate multi-effects plugin. Parameter numbering changed, so projects saved with 1.x need their automation re-assigned.
+- Per-voice analog behaviour: each voice and each oscillator has its own small, slowly drifting tuning, cutoff, envelope-time and level tolerance, and oscillators free-run (random start phase) instead of restarting at zero.
+- The ladder now saturates at every pole (it used to saturate only at the loop input).
+- A 12 Hz high-pass on the oscillator bus. New Vel>Filter control (default 25%; 127 velocity is unchanged, lower velocities are darker) and Noise Color (White / Pink).
+- All 72 programs re-levelled for the new engine.
+
 ## 1.5.0 - new front panel
 
 Redesigned screens: cream arcade look with colour-tab sections, chunky knobs and arcade push-buttons. Same sound and parameters as the previous version.
@@ -77,9 +65,9 @@ Preferences > Enhancements (Beta) > Enable Enhancements + External Plugin Suppor
 ## Status / honesty
 * Tested in the SDK host simulator and a scripted host on a desktop: levels, mono/poly pitch, priority, legato, glide,
   pedal, bend, program/CC recall, stability at max Emphasis/Drive, 32/128/512 block sizes. Not yet run on MPC hardware.
-* CPU on a desktop: ~0.2% (mono) / ~1.6% of one core (8 voices sounding). 32-bit MPCs are much slower, so check
+* CPU on a desktop: roughly 3% of one core with 8 voices sounding (about twice the 1.x ladder, which saturated only once). 32-bit MPCs are much slower, so check
   8-voice playing on your unit; mono is cheap.
-* The ladder is a zero-delay-feedback model with a tanh in the feedback path (resonance self-oscillates at 100%);
+* The ladder is a zero-delay-feedback model with a tanh at the loop input and at every pole (resonance self-oscillates at 100%);
   it is not a component-level Moog emulation. The name "Model D" / "Minimoog" is a Moog trademark and is not used.
 * The preset name on screen updates when the preset is chosen from the MPC; after a MIDI-driven change the sound
   changes but the MPC's preset name label may not refresh.
@@ -92,6 +80,6 @@ This folder is a plugin project for the [MPC Plugin Builder SDK](https://github.
     python3 tools/validate.py plugins/Sprocket
     python3 tools/package.py plugins/Sprocket
 
-- `releases/` holds the last packaged build (sprocket-1.4.0-mpc.zip).
+- `releases/` holds the last packaged build (see the release zips).
 - `presets/` has the preset specs and generator scripts. `gen_presets.py` writes `src/presets.inc`. The measure/sweep scripts in `presets/tests/` normalise and check preset loudness with a scripted host (paths inside are for the original workspace).
 - `tools/art2/` and `tools/gen/` generate the skins and page backgrounds. The logo is in `branding/` and the fonts are in `tools/fonts/`; some scripts still point at absolute paths from the original workspace, so adjust those if you re-run them.
