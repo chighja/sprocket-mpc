@@ -20,6 +20,10 @@ These are mock-ups rendered from the real skin graphics with sample values; the 
 
 ![Sprocket PLAY](docs/previews/sprocket-play.jpg)
 
+**MOD FX**
+
+![Sprocket MOD FX](docs/previews/sprocket-mod-fx.jpg)
+
 
 ## Sound path
 osc1 + osc2 + osc3 + noise (white or pink) -> 12 Hz high-pass -> mixer (Drive overloads it) -> 4-pole ladder low-pass (Cutoff, Emphasis,
@@ -31,10 +35,11 @@ Contour envelope, Key Track, LFO, mod wheel) -> amp ADSR x velocity -> Volume ->
 | OSC | Per oscillator: Range (32'-2'), Wave (Tri, Saw, Square, Wide, Narrow), Tune (+-700 ct), Level. Then Noise, Drive, Velocity, Volume |
 | FILTER | Cutoff, Emphasis, Contour (+-100%), Key Track; filter ADSR; amp ADSR; Vel>Filter, Noise Color (White / Pink) |
 | PLAY | Mode (Mono/Poly), Glide, Legato, Mono Prio (Last/Low/High), Bend Range, Wheel>Pitch, Wheel>Filter, LFO Shape/Rate, LFO>Pitch, LFO>Filter |
+| MOD FX | Chorus (On, Speed, Depth, Spread, Intensity, Mix); Phaser (On, Rate, Depth, Center, Feedback, Stages, Mix) |
 
 ## Mono vs Poly
 Mode = Mono: one voice with Glide, Legato (no envelope retrigger while keys overlap) and Last / Low / High note priority.
-Mode = Poly: 8 voices, oldest-first stealing. Changing Mode silences held notes.
+Mode = Poly: 16 voices, oldest-first stealing. Changing Mode silences held notes.
 
 ## Presets (72, 6 banks)
 Select with MIDI Program Change (0-71), or CC 3 (value 0-71) as a fallback. Names are descriptive of the classic sounds this style is known for.
@@ -45,6 +50,13 @@ Glide is a 0-10 knob (4 is about 0.2 s); no preset goes above 4. All mono patche
 - **Pad** (36-47, 12): Warm Pad, Slow Strings, Choir, Analog Pad, Sweep Pad, Glass Pad, Space Pad, Dark Pad, Evolving Pad, Brass Pad, Air Pad, Bell Pad
 - **Bass** (48-59, 12): Classic Bass, Fat Bass, Funky Bass, Sub Bass, Pluck Bass, Octave Bass, Dub Bass, Square Bass, Reso Bass, Fuzz Bass, Slap Bass, Squelch Bass
 - **Motion** (60-71, 12): Kick Drum, Tom, Snare, Hi-Hat, Laser Zap, Wind, Wobble Bass, Siren, S&H Arp, Filter Sweep, Noise Sweep, Rise FX
+
+## 2.1.0 - Chorus and Phaser back, 16 voices
+
+- New **MOD FX** page: Chorus (speed, depth, spread, intensity, mix) and Phaser (rate, depth, center, feedback, 2-12 stages, mix). Both default to off, and the programs that used a chorus have it switched on again. EQ, Delay and Reverb stay removed for the future multi-effects plugin. The new controls are added at the end of the parameter list, so 2.0.0 automation keeps working.
+- Poly mode is now **16 voices** (was 8).
+- A smooth bus limiter ahead of the output soft clipper keeps big chords from clipping.
+- Volume now goes up to +24 dB (was +6 dB) so programs that had been boosted by the removed EQ (the drums, for example) can be levelled properly. All programs re-levelled.
 
 ## 2.0.0 - engine update, effects removed
 
@@ -65,7 +77,7 @@ Preferences > Enhancements (Beta) > Enable Enhancements + External Plugin Suppor
 ## Status / honesty
 * Tested in the SDK host simulator and a scripted host on a desktop: levels, mono/poly pitch, priority, legato, glide,
   pedal, bend, program/CC recall, stability at max Emphasis/Drive, 32/128/512 block sizes. Not yet run on MPC hardware.
-* CPU on a desktop: roughly 3% of one core with 8 voices sounding (about twice the 1.x ladder, which saturated only once). 32-bit MPCs are much slower, so check
+* CPU on a desktop: roughly 3% of one core with 8 voices sounding (16 voices about twice that) (about twice the 1.x ladder, which saturated only once). 32-bit MPCs are much slower, so check
   8-voice playing on your unit; mono is cheap.
 * The ladder is a zero-delay-feedback model with a tanh at the loop input and at every pole (resonance self-oscillates at 100%);
   it is not a component-level Moog emulation. The name "Model D" / "Minimoog" is a Moog trademark and is not used.

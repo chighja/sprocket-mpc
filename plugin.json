@@ -1,7 +1,7 @@
 {
   "name": "Sprocket",
   "manufacturer": "BIG1990",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "format": "vst2",
   "kind": "instrument",
   "uid": "BWmW",
@@ -10,7 +10,7 @@
   "category": "Synth",
   "file32": "VST/sprocket-arm32.so",
   "file64": "VST/sprocket-arm64.so",
-  "description": "Sprocket: a 3-oscillator, ladder-filter synth that switches between mono (glide, legato, low/last/high priority) and 8-voice poly, with per-voice analog drift and a ladder that saturates at every pole. 72 programs in six banks (Lead, Synth, Keys, Pad, Bass, Motion) selectable by Program Change or CC 3.",
+  "description": "Sprocket: a 3-oscillator, ladder-filter synth that switches between mono (glide, legato, low/last/high priority) and 16-voice poly, with per-voice analog drift, chorus + phaser, and a ladder that saturates at every pole. 72 programs in six banks (Lead, Synth, Keys, Pad, Bass, Motion) selectable by Program Change or CC 3.",
   "author": "BIG1990",
   "url": "",
   "license": "MIT"

@@ -13,7 +13,7 @@
   "bass"
  ],
  "license": "MIT",
- "summary": "Three-oscillator ladder-filter synth with a Mono/Poly switch: glide, legato, low/last/high note priority, 8-voice poly, free-running oscillators and per-voice analog drift. 72 original programs in six banks. Tested offline only (SDK host simulator); not yet run on a device. Needs MPC OS 3.10.1 or later.",
- "screenshot": "https://raw.githubusercontent.com/chighja/sprocket-mpc/v2.0.0/docs/previews/sprocket-osc.jpg",
+ "summary": "Three-oscillator ladder-filter synth with a Mono/Poly switch: glide, legato, low/last/high note priority, 16-voice poly, free-running oscillators and per-voice analog drift. 72 original programs in six banks, chorus and phaser. Tested offline only (SDK host simulator); not yet run on a device. Needs MPC OS 3.10.1 or later.",
+ "screenshot": "https://raw.githubusercontent.com/chighja/sprocket-mpc/v2.1.0/docs/previews/sprocket-osc.jpg",
  "asset_pattern": "*-mpc-armv7.zip"
 }
