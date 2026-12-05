@@ -75,7 +75,7 @@ public:
         i.name = "Sprocket";
         i.vendor = "BIG1990";
         i.uniqueId = MPC_FOURCC('B', 'W', 'm', 'W');   // must match "uid" in plugin.json
-        i.version = 1200;
+        i.version = 3000;
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;
@@ -265,12 +265,13 @@ private:
         bool poly = false, legato = true;
         int prio = 1;
         float ratio[3] = {1, 1, 1};     // oscillator pitch ratio (range * tune)
+        int waveId[3] = {1, 1, 1};      // panel wave choice per oscillator (shaping below)
         float level[3] = {1, 0, 0};
         float noise = 0, preGain = 1;
         float glideMs = 0, velSens = 0, cutoff = 1000, emph = 0, contour = 0, keyTrack = 0;
         float lfoPitch = 0, lfoFilter = 0, wheelPitch = 0, wheelFilter = 0;
         float fVel = 0.25f; bool pink = false;
-        static constexpr float analog = 0.35f;     // voice-to-voice tolerance / drift amount (fixed; no panel control)
+        static constexpr float analog = 0.5f;     // voice-to-voice tolerance / drift amount (fixed; no panel control)
     } s_{};
 
     static void waveFor(int choice, Wave& w, float& pw)
@@ -299,6 +300,7 @@ private:
             s_.ratio[o] = std::exp2((float)(getInt(rangeIds[o]) - 2)) * centsToRatio(get(tuneIds[o]));
             s_.level[o] = get(levelIds[o]) * 0.01f;
             waveFor(getInt(waveIds[o]), waves[o], pws[o]);
+            s_.waveId[o] = getInt(waveIds[o]);
         }
         s_.noise = get(kNoise) * 0.01f;
         s_.preGain = 1.0f + get(kDrive) * 0.01f * 5.0f;
@@ -548,10 +550,17 @@ private:
             }
             v.glide.process();   // per sample, so short glides stay accurate
 
+            // Oscillator bank: each wave gets the small shaping the transistor oscillators have (the triangle is
+            // a slightly bulged "shark-tooth", the ramp bends, the pulses stay clean), then the mixer.
             float mix = 0.0f;
-            if (s_.level[0] > 0.0f) mix += v.osc[0].process() * s_.level[0];
-            if (s_.level[1] > 0.0f) mix += v.osc[1].process() * s_.level[1];
-            if (s_.level[2] > 0.0f) mix += v.osc[2].process() * s_.level[2];
+            for (int o = 0; o < 3; ++o)
+            {
+                if (s_.level[o] <= 0.0f) continue;
+                float y = v.osc[o].process();
+                if (s_.waveId[o] == 0) y = (y + 0.22f * y * y * y) * (1.0f / 1.22f);
+                else if (s_.waveId[o] == 1) y = y + 0.12f * y * y;
+                mix += y * s_.level[o];
+            }
             if (s_.noise > 0.0f)
             {
                 const float w = v.rng.nextBipolar();
@@ -559,6 +568,7 @@ private:
             }
             mix = v.dc.process(mix);
             mix *= 0.33f * s_.preGain;                                          // drive overloads the filter input
+            mix += 0.07f * mix * std::fabs(mix);                                // the mixer's transistors clip asymmetrically
 
             out[i] += v.filter.process(mix) * aenv * v.velGain * 1.6f * v.an.gainMul(Settings::analog);
         }
